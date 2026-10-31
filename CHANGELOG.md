@@ -2,6 +2,19 @@
 
 All changes are in the `main` branch (`master` remains unchanged).
 
+## [5.0.0](https://github.com/garuda-tunnel/esaml-internal/compare/v4.4.0...v5.0.0) (2026-10-31)
+
+
+### Features
+
+* support for encrypted assertions ([dc0f693](https://github.com/garuda-tunnel/esaml-internal/commit/dc0f6930b979c6f94b0f10b09413c95ca89d5198))
+* support for encrypted assertions ([e4a0175](https://github.com/garuda-tunnel/esaml-internal/commit/e4a01752069e0d0414bed0e8760cf841e47f0f51))
+
+
+### Bug Fixes
+
+* runtime compatibility with newest Erlang/OTP + CI and release pipeline ([#2](https://github.com/garuda-tunnel/esaml-internal/issues/2)) ([561403a](https://github.com/garuda-tunnel/esaml-internal/commit/561403a9eda16e8a67a972ab0a13ec3b4d9b4a22))
+
 ### v4.4.0
 +   New feature providing additional key and certificate management functions to handle inline cert/key configuration rather than relying on a file
 +   Fixes a race condition in start_ets/0

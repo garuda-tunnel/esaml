@@ -314,6 +314,13 @@ unique_id() ->
 -ifdef(TEST).
 -include_lib("eunit/include/eunit.hrl").
 
+%% Fixture files live in test/ at the project root; rebar3 runs eunit with
+%% a different working directory than rebar2 did, so resolve from the
+%% compile-time source path instead of a hardcoded relative path.
+test_path(Name) ->
+    Source = proplists:get_value(source, ?MODULE:module_info(compile)),
+    filename:join(filename:dirname(filename:dirname(Source)), "test") ++ "/" ++ Name.
+
 fingerprints_test() ->
     [<<0:128>>] = convert_fingerprints([<<0:128>>]),
     {'EXIT', _} = (catch convert_fingerprints(["testing"])),
@@ -345,37 +352,37 @@ build_nsinfo_test() ->
 
 key_load_test() ->
     start_ets(),
-    KeyPath = "../test/selfsigned_key.pem",
+    KeyPath = test_path("selfsigned_key.pem"),
     Key = load_private_key(KeyPath),
     ?assertEqual([{KeyPath, Key}], ets:lookup(esaml_privkey_cache, KeyPath)).
 
 key_import_test() ->
     start_ets(),
-    {ok, EncodedKey} = file:read_file("../test/selfsigned_key.pem"),
+    {ok, EncodedKey} = file:read_file(test_path("selfsigned_key.pem")),
     Key = import_private_key(EncodedKey, my_key),
     ?assertEqual([{my_key, Key}], ets:lookup(esaml_privkey_cache, my_key)).
 
 bad_key_load_test() ->
     start_ets(),
-    KeyPath = "../test/bad_data.pem",
+    KeyPath = test_path("bad_data.pem"),
     ?assertException(error, {badmatch, []}, load_private_key(KeyPath)),
     ?assertEqual([], ets:lookup(esaml_privkey_cache, KeyPath)).
 
 cert_load_test() ->
     start_ets(),
-    CertPath = "../test/selfsigned.pem",
+    CertPath = test_path("selfsigned.pem"),
     Cert = load_certificate(CertPath),
     ?assertEqual([{CertPath, [Cert]}], ets:lookup(esaml_certbin_cache, CertPath)).
 
 cert_import_test() ->
     start_ets(),
-    {ok, EncodedCert} = file:read_file("../test/selfsigned.pem"),
+    {ok, EncodedCert} = file:read_file(test_path("selfsigned.pem")),
     Cert = import_certificate(EncodedCert, my_cert),
     ?assertEqual([{my_cert, [Cert]}], ets:lookup(esaml_certbin_cache, my_cert)).
 
 bad_cert_load_test() ->
     start_ets(),
-    CertPath = "../test/bad_data.pem",
+    CertPath = test_path("bad_data.pem"),
     ?assertException(error, {badmatch, []}, load_certificate(CertPath)),
     ?assertEqual([{CertPath, []}], ets:lookup(esaml_certbin_cache, CertPath)).
 
