@@ -1,3 +1,11 @@
+# esaml
+
+Garuda-maintained fork of [Dropbox esaml](https://github.com/dropbox/esaml),
+used by the [Garuda Samly fork](https://github.com/garuda-tunnel/samly).
+Consume the public mirror at a release tag; the current package version is
+in [src/esaml.app.src](src/esaml.app.src), and dependency constraints are in
+[rebar.config](rebar.config). Development happens in a private repository.
+
 An implementation of the Security Assertion Markup Language (SAML) in Erlang. So far this supports enough of the standard to act as a Service Provider (SP) to perform authentication with SAML. It has been tested extensively against the SimpleSAMLphp IdP and can be used in production.
 
 Please read [this](CONTRIBUTORS.md) in order to make contributions.
@@ -5,8 +13,6 @@ Please read [this](CONTRIBUTORS.md) in order to make contributions.
 ### Supported protocols
 
 The SAML standard refers to a flow of request/responses that make up one concrete action as a "protocol". Currently all of the basic Single-Sign-On and Single-Logout protocols are supported. There is no support at present for the optional Artifact Resolution, NameID Management, or NameID Mapping protocols.
-
-Future work may add support for the Assertion Query protocol (which is useful to check if SSO is already available for a user without demanding they authenticate immediately).
 
 Single sign-on protocols:
 
@@ -17,7 +23,7 @@ Single log-out protocols:
  * SP: send LogoutRequest (REDIRECT) -> receive LogoutResponse (REDIRECT or POST)
  * SP: receive LogoutRequest (REDIRECT OR POST) -> send LogoutResponse (REDIRECT)
 
-`esaml` supports RSA+SHA1/SHA256 signing of all SP payloads, and validates signatures on all IdP responses. Compatibility flags are available to disable verification where IdP implementations lack support (see the [esaml_sp record](http://arekinath.github.io/esaml/esaml.html#type-sp), and members such as `idp_signs_logout_requests`).
+`esaml` supports RSA+SHA1/SHA256 signing of all SP payloads, and validates signatures on all IdP responses. Compatibility flags are available to disable verification where IdP implementations lack support (see the [esaml_sp record](include/esaml.hrl), and members such as `idp_signs_logout_requests`).
 
 ### Assertion Encryption
 
@@ -30,9 +36,10 @@ The following algorithms are supported:
 
 ### API documentation
 
-Edoc documentation for the whole API is available at:
-
-https://hexdocs.pm/esaml
+The fork's API is documented next to the implementation in
+[src/esaml_sp.erl](src/esaml_sp.erl) and [src/esaml_binding.erl](src/esaml_binding.erl).
+Generate EDoc for this checkout with `rebar3 edoc`. HexDocs describes the
+upstream Hex release and may differ from this fork.
 
 ### Licensing
 
@@ -44,7 +51,7 @@ The simplest way to use `esaml` in your app is with the `esaml_cowboy` module. T
 
 The application in `examples/sp` directory shows how you can use `esaml` to enabled Single-Sign-On (SSO) in your application. This application enables an endpoint that supports Server Provider metadata request, SAML authentication request as well as the ability to consume the response from IdP.
 
-The second application in `example/sp_with_logout` shows how Single Logout can be enabled. It also shows how you can build a bridge from `esaml` to local application session storage, by generating session cookies for each user that logs in (and storing them in ETS).
+The second application in `examples/sp_with_logout` shows how Single Logout can be enabled. It also shows how you can build a bridge from `esaml` to local application session storage, by generating session cookies for each user that logs in (and storing them in ETS).
 
 ### More advanced usage
 
@@ -52,4 +59,5 @@ You can also tap straight into lower-level APIs in `esaml` if `esaml_cowboy` doe
 
 This is particularly useful if you want to implement SOAP endpoints using SAML.
 
-> The Elixir library `Samly` is one such implementation. It dose not use `esaml_cowboy`. Instead it relies on the lower-level APIs and uses Elixir `Plug` and `Cowboy` directly for endpoints/routing.
+> The Elixir library `Samly` is one such implementation. It does not use `esaml_cowboy`. Instead it relies on the lower-level APIs and uses Elixir `Plug` and `Cowboy` directly for endpoints/routing.
+

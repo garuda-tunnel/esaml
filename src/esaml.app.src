@@ -1,6 +1,6 @@
 {application,esaml,
              [{description,"SAML Server Provider library for erlang"},
-              {vsn,"5.0.0"}, %% x-release-please-version
+              {vsn,"5.0.1"}, %% # x-release-version
               {modules,[]},
               {registered,[]},
               {applications,[kernel,inets,ssl,stdlib,xmerl,cowlib,cowboy,
